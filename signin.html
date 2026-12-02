@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="/js/transition.js"></script>
+<meta name="theme-color" content="#2b2a36">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sign in · Shizzlers</title>
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/signin.css">
+</head>
+<body>
+
+<div class="stage">
+  <div class="win" id="win">
+
+    <aside class="side">
+      <svg class="deco" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.5 3.6-5.5 7-5.5s6.2 2 7 5.5"/></svg>
+      <div class="word">shizzlers<i></i></div>
+      <div>
+        <h1>Hey,<br><em>welcome in.</em></h1>
+        <p>One account for games, VPN, chat, cloud and email.</p>
+      </div>
+      <div>
+        <div class="svcs" id="svcs"></div>
+        <p class="invite" style="margin-top:16px">Invite only. You'll need a code from whoever runs the server.</p>
+      </div>
+    </aside>
+
+    <section class="main" id="main">
+      <div id="formView">
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" id="tabIn" class="on" aria-selected="true">Sign in</button>
+          <button type="button" role="tab" id="tabUp" aria-selected="false">Create account</button>
+        </div>
+
+        <div class="prev" id="prev" hidden>Preview mode. Nothing is sent anywhere until the server address is set in the settings at the top of this file.</div>
+
+        <!-- SIGN IN -->
+        <form class="pane" id="paneIn" novalidate>
+          <h2>Welcome back</h2>
+          <p class="lead">Sign in to pick up where you left off.</p>
+
+          <button type="button" class="gbtn" data-google>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            Sign in with Google
+          </button>
+          <div class="or">or use your email</div>
+
+          <label class="lbl" for="siEmail">Email</label>
+          <div class="field" id="fSiEmail"><input id="siEmail" name="email" type="email" inputmode="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" required placeholder="you@example.com"></div>
+
+          <label class="lbl" for="siPass">Password</label>
+          <div class="field" id="fSiPass"><input id="siPass" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" required placeholder="Your password"><button class="eye" type="button" data-eye="siPass" aria-label="Show password"></button></div>
+
+          <div class="err" id="siErr" role="alert"></div>
+          <button class="btn go" id="siBtn" type="submit" disabled>Sign in</button>
+        </form>
+
+        <!-- CREATE ACCOUNT -->
+        <form class="pane" id="paneUp" novalidate hidden>
+          <h2>Create your account</h2>
+          <p class="lead">Quick setup, then you're in.</p>
+
+          <button type="button" class="gbtn" data-google id="gUp">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            Sign up with Google
+          </button>
+          <div class="gchip" id="gchip" hidden>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            <div><span id="gName"></span><small id="gMail"></small></div>
+            <button type="button" id="gOff" aria-label="Remove Google account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          </div>
+          <div class="or" id="orUp">or fill it in yourself</div>
+
+          <div class="row2">
+            <div>
+              <label class="lbl" for="suDisp">Display name</label>
+              <div class="field" id="fDisp"><input id="suDisp" name="username" type="text" autocomplete="nickname" autocapitalize="none" autocorrect="off" maxlength="24" spellcheck="false" enterkeyhint="next" placeholder="What people see"></div>
+              <div class="help" id="hDisp">Shown in chat and games.</div>
+            </div>
+            <div>
+              <label class="lbl" for="suReal">Real name</label>
+              <div class="field" id="fReal"><input id="suReal" name="name" type="text" autocomplete="name" autocapitalize="words" maxlength="60" enterkeyhint="next" placeholder="Your actual name"></div>
+              <div class="help" id="hReal">So we know who's who.</div>
+            </div>
+          </div>
+
+          <label class="lbl" for="suEmail" style="margin-top:2px">Email</label>
+          <div class="field" id="fEmail"><input id="suEmail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="you@example.com"></div>
+          <div class="help" id="hEmail"></div>
+
+          <div id="passWrap">
+            <label class="lbl" for="suPass" style="margin-top:2px">Password</label>
+            <div class="field" id="fPass"><input id="suPass" name="new-password" type="password" autocomplete="new-password" minlength="8" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="At least 8 characters"><button class="eye" type="button" data-eye="suPass" aria-label="Show password"></button></div>
+            <div class="help" id="hPass"></div>
+          </div>
+
+          <label class="lbl" for="suInvite" style="margin-top:2px">Invite code</label>
+          <div class="field" id="fInv"><input id="suInvite" name="invite" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Ask whoever runs the server"></div>
+
+          <button type="button" class="trow" id="trow" aria-haspopup="dialog">
+            <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <span><b>I have read, understand, and accept all terms</b><small id="tsub">Tap to read and accept</small></span>
+          </button>
+
+          <div class="err" id="suErr" role="alert"></div>
+          <button class="btn go" id="suBtn" type="submit" disabled>Create account</button>
+          <div class="why" id="why" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <div class="okv" id="okView" hidden>
+        <div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h2 id="okH">You're in.</h2>
+        <p id="okP"></p>
+        <div class="acts"><a class="btn" id="next" href="/">Continue<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- TERMS DIALOG -->
+<dialog class="tdlg" id="tdlg" aria-labelledby="tTitle">
+  <div class="tsheet">
+    <div class="thead">
+      <svg class="deco" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6V3z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+      <small>One last thing</small>
+      <h3 id="tTitle">Terms &amp; Conditions</h3>
+      <button class="tx" id="tClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+
+    <div class="tbox" id="tbox">
+      <div class="prog" aria-hidden="true"><i id="bar"></i></div>
+      <div class="doc" id="doc" tabindex="0" role="region" aria-label="Terms and rules">
+        <p class="intro"><b>Shizzlers.au</b> is a private, invite-only hobby server providing web apps, multiplayer games, file sharing, and VPN services for invited friends. To create an account or use any service on shizzlers.au (including subdomains such as vpn.shizzlers.au and play.shizzlers.au), you must read and accept these rules:</p>
+
+        <section>
+          <h4><em>1</em>Lawful &amp; Acceptable Use</h4>
+          <p>You will not use the VPN, games, websites, or any hosted tools for any unlawful purpose. Strictly prohibited activities include:</p>
+          <ul>
+            <li>Torrenting, peer-to-peer (P2P) file sharing, or downloading/distributing pirated software, movies, music, or games.</li>
+            <li>Accessing, searching for, or sharing adult/NSFW content, illegal material, or harmful/malicious software.</li>
+            <li>Harassment, hate speech, impersonation, or spamming other users or external websites.</li>
+            <li>Attempting to bypass security controls, exploit vulnerabilities, port-scan, DDoS, or interfere with the server or other users.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h4><em>2</em>User-Uploaded &amp; Posted Content</h4>
+          <p>You are responsible for anything you upload or post. You must not upload copyrighted material you do not have permission to share, illegal files, malware, or private information belonging to others. The administrator reserves the right to inspect, remove, or wipe any uploaded files, messages, or game data at any time without notice. Do not rely on shizzlers.au as your sole backup for important files.</p>
+        </section>
+
+        <section>
+          <h4><em>3</em>Account Security, Invite Codes &amp; Device Limits</h4>
+          <ul>
+            <li><b>One Account Per Person:</b> Invite codes are strictly single-use and personal. You may not create multiple accounts or register on behalf of uninvited strangers.</li>
+            <li><b>No Key Sharing (Max 3 Devices):</b> Your VPN configurations and login credentials are for your personal use only across a maximum of 3 simultaneous devices. Sharing your QR codes, keys, or login details with others is prohibited and may trigger automatic connection blocks.</li>
+            <li><b>Bandwidth Fair Use:</b> Each account includes a monthly VPN data allowance (500 GB by default). Attempting to circumvent data caps or intentionally drain server bandwidth is not allowed.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h4><em>4</em>Automated Filtering &amp; Privacy</h4>
+          <ul>
+            <li><b>Content &amp; Protocol Filters:</b> Automated server-level filters actively block BitTorrent/P2P traffic, known malware/phishing domains, and adult content.</li>
+            <li><b>What Is Logged:</b> To operate the server, enforce quotas, and prevent abuse, the system logs your account username, total bandwidth used (GB), active connection counts, uploaded files, and game scores/states.</li>
+            <li><b>What Is Not Logged:</b> Normal VPN browsing history and website contents are not recorded or monitored, unless automated abuse alerts are triggered or required by law.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h4><em>5</em>No Warranties &amp; Account Suspension</h4>
+          <p>Shizzlers.au is provided &ldquo;as is&rdquo; as a personal hobby project with no guarantees of uptime, speed, or data retention. Services may go offline for maintenance or updates at any time. Any account found violating these rules&mdash;or putting the underlying server at risk&mdash;may be suspended or permanently deleted immediately without warning.</p>
+        </section>
+
+        <div class="end"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 9.5"/></svg>That's everything. You can accept below.</div>
+      </div>
+      <button class="chip" id="chip" type="button" aria-label="Scroll to the end of the terms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Scroll to continue</button>
+    </div>
+
+    <div class="tfoot">
+      <label class="ack locked" id="ack">
+        <input type="checkbox" id="chk" disabled>
+        <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span class="lb"><b>I have read, understand, and accept all terms</b><small id="hint">Scroll to the bottom to unlock</small></span>
+      </label>
+      <button class="btn" id="tGo" type="button" disabled>Accept</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="/config.js"></script>
+<script src="/js/signin.js"></script>
+</body>
+</html>

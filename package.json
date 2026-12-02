@@ -1,0 +1,15 @@
+{
+  "name": "shizzlers.au",
+  "version": "0.1.0",
+  "private": true,
+  "description": "shizzlers.au: site + accounts",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --no-warnings --env-file-if-exists=.env server/index.js",
+    "dev": "node --no-warnings --watch --env-file-if-exists=.env server/index.js",
+    "invite": "node --no-warnings --env-file-if-exists=.env server/cli.js invite",
+    "admin": "node --no-warnings --env-file-if-exists=.env server/cli.js admin",
+    "users": "node --no-warnings --env-file-if-exists=.env server/cli.js users",
+    "test": "node --no-warnings server/test.js"
+  }
+}

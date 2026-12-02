@@ -1,0 +1,21 @@
+# /etc/systemd/system/shizzlers.service
+[Unit]
+Description=shizzlers.au
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/var/www/shizzlers.au
+# secrets and settings live in /var/www/shizzlers.au/.env (copy of .env.example)
+ExecStart=/usr/bin/node --no-warnings --env-file-if-exists=.env server/index.js
+Restart=always
+RestartSec=3
+Environment=NODE_ENV=production
+Environment=TRUST_PROXY=1
+# lock it down a little
+NoNewPrivileges=true
+ProtectSystem=full
+ReadWritePaths=/var/www/shizzlers.au/data
+
+[Install]
+WantedBy=multi-user.target
